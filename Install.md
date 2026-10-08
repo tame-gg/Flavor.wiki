@@ -1,7 +1,7 @@
 Flavor is a beta for Linux on x86_64 and arm64. There are three ways to install it:
 
 - [Release tarball](#release-tarball): any systemd-based distribution. Installs to `/usr` and `/etc` with an installer script.
-- [Arch Linux](#arch-linux): build a pacman package from the PKGBUILDs in this repository.
+- [Arch Linux](#arch-linux): the `flavor-bin` and `flavor` packages on the AUR.
 - [From source](#from-source): build it yourself, optionally without root.
 
 ## Requirements
@@ -140,24 +140,38 @@ Each release also has SPDX SBOMs, covered by `SHA256SUMS`:
 
 ## Arch Linux
 
-The repository contains two PKGBUILDs. They are not on the AUR yet, so build them from a clone:
+Flavor is on the AUR as two packages:
 
 | Package | What it does |
 | --- | --- |
-| [`flavor-bin`](https://github.com/tame-gg/Flavor/tree/main/packaging/aur/flavor-bin) | Repackages the signed release tarball. Checks the GPG signature on `SHA256SUMS` and the tarball's checksum. |
-| [`flavor`](https://github.com/tame-gg/Flavor/tree/main/packaging/aur/flavor) | Builds from the signed release tag with Go, Rust and npm. Takes a few minutes. |
+| [`flavor-bin`](https://aur.archlinux.org/packages/flavor-bin) | Repackages the signed release tarball. Checks the GPG signature on `SHA256SUMS` and the tarball's checksum. |
+| [`flavor`](https://aur.archlinux.org/packages/flavor) | Builds from the signed release tag with Go, Rust and npm. Takes a few minutes. |
+
+Both verify the maintainer's GPG signature, so import the release key first:
 
 ```bash
-git clone https://github.com/tame-gg/Flavor.git
-cd Flavor/packaging/aur/flavor-bin
 curl -fsSL https://github.com/ohemilyy.gpg | gpg --import
+```
+
+Then install with an AUR helper, or with `makepkg`:
+
+```bash
+yay -S flavor-bin
+```
+
+```bash
+git clone https://aur.archlinux.org/flavor-bin.git
+cd flavor-bin
 makepkg -si
+```
+
+Then enable the daemon for your user:
+
+```bash
 systemctl --user enable --now flavord
 ```
 
-For the source build, use `packaging/aur/flavor` instead. `makepkg` verifies the GPG signature, which is why the key is imported first.
-
-Following Arch conventions, the packages do not enable any service. For [system-wide names](System-Wide-Names), also run `sudo systemctl enable --now flavor-netd.socket`. On systems with AppArmor enabled, the packages load the helper's profile when they are installed.
+Following Arch conventions, the packages do not enable any service. For [system-wide names](System-Wide-Names), also run `sudo systemctl enable --now flavor-netd.socket`. On systems with AppArmor enabled, the packages load the helper's profile when they are installed. The PKGBUILDs are also kept in the repository under [`packaging/aur`](https://github.com/tame-gg/Flavor/tree/main/packaging/aur).
 
 ## From source
 
@@ -186,7 +200,7 @@ For a development setup, see [CONTRIBUTING.md](https://github.com/tame-gg/Flavor
 ## Upgrade
 
 - **Tarball:** download the new tarball and run its `install.sh`. It replaces the files in place and restarts `flavord` for logged-in users who run it.
-- **Arch Linux:** pull the repository and run `makepkg -si` again.
+- **Arch Linux:** update through your AUR helper, for example `yay -Syu`.
 
 Your networks, device identities, workspaces and preferences are kept.
 
