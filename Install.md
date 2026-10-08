@@ -238,7 +238,7 @@ rm -rf ~/.local/share/flavor ~/.config/flavor
 | --- | --- | --- |
 | Ubuntu 24.04, GitHub Actions | builds, Go, Rust and frontend test suites | every commit |
 | Ubuntu 24.04 container | `install.sh` and `uninstall` file layout, upgrading over Lattice v0.1.0-beta.1 | v0.1.0-beta.2 |
-| Arch Linux container | `flavor-bin` and `flavor` packages: build, install, run `flavord` and `flavorctl`, remove | v0.1.0-beta.2 |
+| Arch Linux container | `flavor-bin` and `flavor` packages: build, install, run `flavord` and `flavorctl`, remove | v0.1.0-beta.3 |
 | Arch-based desktop | daemon and CLI against two real Headscale 0.26.1 servers; migration from Lattice with a real node | v0.1.0-beta.2 |
 | Ubuntu 26.04 VM (AppArmor) and Fedora 43 VM (SELinux) | full install, system-wide names through the helper, upgrade, uninstall | pre-release build of v0.1.0-beta.1, as Lattice |
 
