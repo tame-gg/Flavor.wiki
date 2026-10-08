@@ -22,7 +22,7 @@ Desktop libraries by distribution:
 | Fedora | `webkit2gtk4.1` `libayatana-appindicator-gtk3` |
 | Arch Linux | `webkit2gtk-4.1` `libayatana-appindicator` (installed automatically by the PKGBUILDs) |
 
-`flavord` and `flavorctl` are static binaries and do not need these libraries.
+`flavord` and `flavorctl` do not need these libraries. They link no shared libraries, only the system's dynamic loader.
 
 ### Does Flavor need root?
 
@@ -36,7 +36,7 @@ Running Flavor does not. The daemon, the desktop app and the CLI all run as your
 Each [release](https://github.com/tame-gg/Flavor/releases) has one tarball per architecture with the daemon, CLI, desktop app, the optional helper, its systemd units, polkit policy, SELinux module and AppArmor profile, plus an installer. It is meant for recent systemd-based distributions.
 
 ```bash
-v=0.1.0-beta.2
+v=0.1.0-beta.3
 base=https://github.com/tame-gg/Flavor/releases/download/v$v
 curl -fLO $base/flavor-$v-linux-amd64.tar.gz -fLO $base/SHA256SUMS -fLO $base/SHA256SUMS.asc -fLO $base/SHA256SUMS.sigstore.json
 
@@ -88,7 +88,7 @@ Installed files:
 
 ```console
 $ sha256sum --check --ignore-missing SHA256SUMS
-flavor-0.1.0-beta.2-linux-amd64.tar.gz: OK
+flavor-0.1.0-beta.3-linux-amd64.tar.gz: OK
 ```
 
 Then confirm that `SHA256SUMS` itself is genuine, with either the Sigstore signature or the GPG signature. The two are independent: one comes from the release workflow, the other from the maintainer's key. GitHub build provenance checks the tarball directly instead.

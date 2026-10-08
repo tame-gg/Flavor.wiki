@@ -2,6 +2,7 @@
 
 ```text
 usage: flavorctl [--runtime-dir DIR] [--json] <command> [args]
+       flavorctl --version
 
 commands:
   info                                 daemon version and protocol
@@ -48,13 +49,22 @@ If the daemon is not running, commands fail with `flavorctl: the Flavor daemon i
 
 ## Daemon
 
+### --version
+
+Prints the version, build commit and IPC protocol of `flavorctl` itself, without contacting the daemon. `flavord --version` prints the same line for the daemon.
+
+```console
+$ flavorctl --version
+flavorctl 0.1.0-beta.3 (commit ad22fb5bd5b39779a258d0dcd7487d858243cd2e) protocol 1.3
+```
+
 ### info
 
 Prints the daemon version, build commit, IPC protocol version and the ID of the running daemon instance.
 
 ```console
 $ flavorctl info
-flavord 0.1.0-beta.2 (commit 0de2000be4098579e451c36e3a8f7f61d88967ef)
+flavord 0.1.0-beta.3 (commit ad22fb5bd5b39779a258d0dcd7487d858243cd2e)
 protocol 1.3
 instance 9f2c41d07a5e4b6c8d13e27f50a9b3c6
 ```
@@ -65,7 +75,7 @@ A safe diagnostics summary: daemon version, database schema, keyring status and 
 
 ```console
 $ flavorctl diag
-ok  daemon                              version 0.1.0-beta.2, protocol 1.3
+ok  daemon                              version 0.1.0-beta.3, protocol 1.3
 ok  database                            schema version 4
 ok  secret_store                        backend secret-service, state available
 ok  network/01J9X4T6K8M2Q7R3V5W0YBZCDE  headscale, control https://hs.home.example.net, state connected, 7 devices, 2 local addresses
