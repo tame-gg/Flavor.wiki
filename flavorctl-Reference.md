@@ -98,7 +98,7 @@ $ flavorctl add --name Work --auto-connect
 ```
 
 - `--name` is the display name. It also determines the network part of Flavor names (`Home lab` becomes `home-lab`).
-- `--headscale URL` is the Headscale server address, starting with `https://` or `http://`, without a user name or password.
+- `--headscale URL` is the Headscale server address, without a user name or password. Without a scheme, `https://` is assumed, so `hs.home.example.net` works; give `http://` explicitly for a server without TLS.
 - `--auto-connect` connects the network whenever `flavord` starts.
 
 Adding a network does not connect it. Run `connect`, or `enroll` if you have a pre-auth key.
