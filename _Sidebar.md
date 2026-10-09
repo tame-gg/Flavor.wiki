@@ -2,6 +2,7 @@
 
 **Using Flavor**
 - [Install](Install)
+- [macOS](macOS)
 - [Getting started](Getting-Started)
 - [Names, decisions and connections](Names-Decisions-and-Connections)
 - [flavorctl reference](flavorctl-Reference)
