@@ -1,9 +1,31 @@
 Flavor runs on macOS, on Intel and Apple Silicon. It has been tested on macOS 15. You get the same daemon (`flavord`), CLI (`flavorctl`) and desktop app as on Linux, with one exception: [system-wide names](System-Wide-Names) need the Linux-only `flavor-netd` helper. To reach services without it, use [port forwarding or the SOCKS5 proxy](Names-Decisions-and-Connections).
 
 > [!NOTE]
-> The macOS builds are not signed with an Apple Developer ID or notarized yet. They are ad-hoc signed, so Gatekeeper blocks them when they come from a browser download. [Opening an unsigned build](#opening-an-unsigned-build) shows how to allow them.
+> The macOS builds are not signed with an Apple Developer ID or notarized yet. They are ad-hoc signed, so Gatekeeper blocks them when they come from Homebrew or a browser download. [Opening an unsigned build](#opening-an-unsigned-build) shows how to allow them.
 
-## Install
+## Install with Homebrew
+
+```bash
+brew tap tame-gg/tap
+brew trust tame-gg/tap
+brew install flavor
+brew services start flavor
+brew install --cask flavor-desktop
+```
+
+`brew trust` is only needed on Homebrew 6 and newer. The formula installs `flavord` and `flavorctl`; `brew services` runs `flavord` at login as the LaunchAgent `sh.brew.flavor`, logging to `$(brew --prefix)/var/log/flavord.log`. The cask installs `Flavor.app` into `/Applications`. macOS blocks its first launch: see [Opening an unsigned build](#opening-an-unsigned-build).
+
+```bash
+brew services restart flavor
+brew upgrade flavor flavor-desktop && brew services restart flavor
+brew services stop flavor && brew uninstall --cask flavor-desktop && brew uninstall flavor
+```
+
+These are, in order: restart the daemon, upgrade, and uninstall. Uninstalling keeps your data in `~/Library/Application Support/flavor`.
+
+If you installed from the tarball before, remove that LaunchAgent and the old binaries first, as in [Uninstall](#uninstall). Your networks carry over. The sections [Running the daemon](#running-the-daemon), [Upgrade](#upgrade) and [Uninstall](#uninstall) below are for the tarball install.
+
+## Install from the tarball
 
 Each [release](https://github.com/tame-gg/Flavor/releases) has a tarball per architecture: `darwin-arm64` for Apple Silicon and `darwin-amd64` for Intel. Run `uname -m` if you're unsure: `arm64` means Apple Silicon. Each tarball contains:
 
@@ -38,13 +60,19 @@ Add `~/.local/bin` to your `PATH` if you want to type `flavorctl` without the fu
 
 ## Opening an unsigned build
 
-A tarball downloaded with `curl` and extracted with `tar` has no quarantine flag, so it opens directly. If you downloaded it in a browser, macOS refuses to open Flavor the first time. Allow it in one of two ways:
+A tarball downloaded with `curl` and extracted with `tar` has no quarantine flag, so it opens directly. If you installed it with Homebrew or downloaded it in a browser, macOS refuses to open Flavor the first time. Allow it in one of two ways:
 
 - Try to open Flavor once, then go to **System Settings › Privacy & Security** and click **Open Anyway** next to the message about Flavor.
 - Or remove the quarantine flag in Terminal:
 
   ```bash
   xattr -dr com.apple.quarantine ~/Applications/Flavor.app ~/.local/bin/flavord ~/.local/bin/flavorctl
+  ```
+
+  With Homebrew, the app is in `/Applications`:
+
+  ```bash
+  xattr -dr com.apple.quarantine /Applications/Flavor.app
   ```
 
 Only do this for a download whose checksum and signature you verified.
@@ -55,8 +83,8 @@ Only do this for a download whose checksum and signature you verified.
 | --- | --- |
 | Database, network identities, desktop settings | `~/Library/Application Support/flavor` |
 | Daemon socket and lock | `~/Library/Application Support/flavor` (`flavord.sock`, `flavord.lock`) |
-| Daemon log | `~/Library/Logs/flavord.log` |
-| LaunchAgent | `~/Library/LaunchAgents/dev.lunarlabs.flavor.flavord.plist` |
+| Daemon log | `~/Library/Logs/flavord.log`, or `$(brew --prefix)/var/log/flavord.log` with Homebrew |
+| LaunchAgent | `~/Library/LaunchAgents/dev.lunarlabs.flavor.flavord.plist`, or `sh.brew.flavor.plist` with Homebrew |
 
 If `XDG_DATA_HOME`, `XDG_CONFIG_HOME` or `XDG_RUNTIME_DIR` are set, Flavor uses them instead, as on Linux.
 
@@ -115,5 +143,6 @@ This keeps your data. To delete it as well, remove `~/Library/Application Suppor
 | --- | --- | --- |
 | GitHub Actions `macos-15` (Apple Silicon) and `macos-15-intel` | Go and Rust test suites | every commit |
 | 2018 Intel MacBook, macOS 15.8.1 | daemon and CLI against a real Headscale server, port forwarding, SOCKS5, the LaunchAgent, and the release `Flavor.app` | release dry run at commit 0d100ec, before v0.1.0-beta.4 |
+| 2018 Intel MacBook, macOS 15.8.1, Homebrew 7.0.9 | `tame-gg/tap`: formula install and `brew test`, `brew services` start and restart, the cask, first launch through Open Anyway, existing networks carried over from the tarball install | v0.1.0-beta.4 |
 
 Apple Silicon has not been tested by hand yet. Reports are welcome in [issues](https://github.com/tame-gg/Flavor/issues).

@@ -5,7 +5,7 @@ Flavor is an open-source desktop app, daemon and CLI for using several Tailscale
 | Guide | What it covers |
 | --- | --- |
 | [Install, verify, upgrade and uninstall](Install) | Requirements, the release tarball, signature checks, Arch Linux packages, building from source, upgrading from Lattice, uninstalling |
-| [macOS](macOS) | Installing on a Mac, opening the unsigned build, the LaunchAgent, file locations, and what differs from Linux |
+| [macOS](macOS) | Installing on a Mac with Homebrew or the tarball, opening the unsigned build, the LaunchAgent, file locations, and what differs from Linux |
 | [Getting started](Getting-Started) | Adding a Tailscale account or Headscale server, signing in, finding devices, connecting to a service |
 | [Names, decisions and connections](Names-Decisions-and-Connections) | How Flavor tells overlapping addresses apart, Flavor names, the decision rules, Connection Inspector, Conflict Center, preferences, port forwarding, SOCKS5 and workspaces |
 | [flavorctl reference](flavorctl-Reference) | Every command and option, with example output |
