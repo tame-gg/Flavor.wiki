@@ -34,6 +34,15 @@ The installer doesn't add `flavorctl` to your `PATH`. Run it with the full path,
 & "$env:LOCALAPPDATA\Flavor\flavorctl.exe" info
 ```
 
+## Install with Scoop
+
+```powershell
+scoop bucket add tame-gg https://github.com/tame-gg/scoop-bucket
+scoop install tame-gg/flavor
+```
+
+Scoop installs the zip into `~\scoop\apps\flavor`, puts `flavord` and `flavorctl` on your `PATH` and adds Flavor to the Start menu under **Scoop Apps**. It doesn't start `flavord` at sign-in: run `flavord` yourself, or use the installer instead. Stop `flavord` with `Stop-Process -Name flavord` before `scoop update flavor` or `scoop uninstall flavor`.
+
 ## Running an unsigned installer
 
 If SmartScreen shows **Windows protected your PC**, click **More info**, check that the file name is the one you verified, then click **Run anyway**. Only do this for a download whose checksum you checked.
