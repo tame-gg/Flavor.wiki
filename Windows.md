@@ -10,7 +10,7 @@ Each [release](https://github.com/tame-gg/Flavor/releases) has an installer per 
 Check the download before you run it. In PowerShell, in the folder you downloaded to:
 
 ```powershell
-$v = "0.1.0-beta.6"
+$v = "0.1.0-beta.7"
 $base = "https://github.com/tame-gg/Flavor/releases/download/v$v"
 Invoke-WebRequest "$base/flavor-$v-windows-amd64-setup.exe" -OutFile "flavor-$v-windows-amd64-setup.exe"
 Invoke-WebRequest "$base/SHA256SUMS" -OutFile SHA256SUMS
@@ -87,7 +87,7 @@ These are, in order: status, stop, start, and follow the log. To restart, stop i
 
 ## Upgrade
 
-Download and run the new installer. It stops `flavord`, replaces the programs and starts the new `flavord`. Your networks and device identities are kept.
+Download and run the new installer. It stops `flavord`, replaces the programs and starts the new `flavord`. Your networks and device identities are kept. When you upgrade from v0.1.0-beta.6, the installer can't uninstall the old version first and says so; choose to install without uninstalling and continue.
 
 ## Uninstall
 

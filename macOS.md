@@ -34,7 +34,7 @@ Each [release](https://github.com/tame-gg/Flavor/releases) has a tarball per arc
 - `launchd/dev.lunarlabs.flavor.flavord.plist`, the LaunchAgent that starts `flavord` at login
 
 ```bash
-v=0.1.0-beta.6
+v=0.1.0-beta.7
 arch=arm64
 base=https://github.com/tame-gg/Flavor/releases/download/v$v
 curl -fLO $base/flavor-$v-darwin-$arch.tar.gz -fLO $base/SHA256SUMS -fLO $base/SHA256SUMS.asc -fLO $base/SHA256SUMS.sigstore.json
