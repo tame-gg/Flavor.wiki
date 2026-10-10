@@ -1,4 +1,4 @@
-Flavor is a beta for Linux and macOS on x86_64 and arm64. This page covers Linux; on a Mac, follow [macOS](macOS). There are three ways to install it on Linux:
+Flavor is a beta for Linux, macOS and Windows on x86_64 and arm64. This page covers Linux; on a Mac, follow [macOS](macOS), and on Windows, [Windows](Windows). There are three ways to install it on Linux:
 
 - [Release tarball](#release-tarball): any systemd-based distribution. Installs to `/usr` and `/etc` with an installer script.
 - [Arch Linux](#arch-linux): the `flavor-bin` and `flavor` packages on the AUR.
@@ -36,7 +36,7 @@ Running Flavor does not. The daemon, the desktop app and the CLI all run as your
 Each [release](https://github.com/tame-gg/Flavor/releases) has one tarball per architecture with the daemon, CLI, desktop app, the optional helper, its systemd units, polkit policy, SELinux module and AppArmor profile, plus an installer. It is meant for recent systemd-based distributions.
 
 ```bash
-v=0.1.0-beta.5
+v=0.1.0-beta.6
 base=https://github.com/tame-gg/Flavor/releases/download/v$v
 curl -fLO $base/flavor-$v-linux-amd64.tar.gz -fLO $base/SHA256SUMS -fLO $base/SHA256SUMS.asc -fLO $base/SHA256SUMS.sigstore.json
 
@@ -88,7 +88,7 @@ Installed files:
 
 ```console
 $ sha256sum --check --ignore-missing SHA256SUMS
-flavor-0.1.0-beta.5-linux-amd64.tar.gz: OK
+flavor-0.1.0-beta.6-linux-amd64.tar.gz: OK
 ```
 
 Then confirm that `SHA256SUMS` itself is genuine, with either the Sigstore signature or the GPG signature. The two are independent: one comes from the release workflow, the other from the maintainer's key. GitHub build provenance checks the tarball directly instead.
@@ -238,7 +238,7 @@ rm -rf ~/.local/share/flavor ~/.config/flavor
 | --- | --- | --- |
 | Ubuntu 24.04, GitHub Actions | builds, Go, Rust and frontend test suites | every commit |
 | Ubuntu 24.04 container | `install.sh` and `uninstall` file layout, upgrading over Lattice v0.1.0-beta.1 | v0.1.0-beta.2 |
-| Arch Linux container | `flavor-bin` and `flavor` packages: build, install, run `flavord` and `flavorctl`, remove | v0.1.0-beta.5 |
+| Arch Linux container | `flavor-bin` and `flavor` packages: build, install, run `flavord` and `flavorctl`, remove | v0.1.0-beta.6 |
 | Arch-based desktop | daemon and CLI against two real Headscale 0.26.1 servers; migration from Lattice with a real node | v0.1.0-beta.2 |
 | Ubuntu 26.04 VM (AppArmor) and Fedora 43 VM (SELinux) | full install, system-wide names through the helper, upgrade, uninstall | pre-release build of v0.1.0-beta.1, as Lattice |
 
