@@ -20,6 +20,7 @@ commands:
                                        listen on loopback and forward through the chosen network
   socks [--listen ADDR]                local SOCKS5 proxy for Flavor destinations (default 127.0.0.1:1080)
   conflicts                            addresses and names that exist more than once
+  dns [network]                        DNS records, split DNS and search domains of each network
   workspace list
   workspace create --name NAME [--description TEXT] [network-id...]
   workspace edit <workspace> [--name NAME] [--description TEXT] [--networks id,id]
@@ -30,8 +31,15 @@ commands:
   preference list
   preference set <destination> --network <network>
   preference remove <destination>      <network> is an id or an exact name
+  exit-node list [network]             devices that can be an exit node
+  exit-node set <network> <device>     <device> is a hostname, DNS name or node id
+  exit-node clear <network>            <network> is an id or an exact name
+  routes list [network]                subnet routes this machine advertises
+  routes advertise <network> <cidr>...
+  routes withdraw <network> <cidr>...
+                                       advertised routes need approval on the control server
 
---json prints the daemon response as JSON for info, list, devices, diag, explain, conflicts, workspace list and preference list.
+--json prints the daemon response as JSON for info, list, devices, diag, explain, conflicts, dns, workspace list, preference list, exit-node and routes.
 ```
 
 The examples on this page use the example networks from [Names, decisions and connections](Names-Decisions-and-Connections).
@@ -190,6 +198,18 @@ The decision is `unique`, `ambiguous` or `no match`. The rules behind it are des
 ### conflicts
 
 Lists every address, DNS name, device name and subnet route that exists more than once across your connected networks, and whether it is an expected overlap or an ambiguity. See [Conflict Center](Names-Decisions-and-Connections#conflict-center) for an example.
+
+### dns
+
+Lists the published names, split DNS domains with their nameservers, and search domains of each connected network, or of one network. Available after 0.1.0-beta.8. See [Names from a network's DNS settings](Names-Decisions-and-Connections#names-from-a-networks-dns-settings).
+
+```console
+$ flavorctl dns Work
+NETWORK  NAME                     KIND           VALUE
+Work     git.intra.work.internal  record         100.77.5.9
+Work     *.corp.example           split dns      10.20.30.53:53
+Work     work.internal            search domain  -
+```
 
 ## Connections
 

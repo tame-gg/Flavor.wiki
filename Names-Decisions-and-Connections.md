@@ -16,6 +16,7 @@ You can refer to a destination in several ways:
 | MagicDNS name | `pi-hole.lab.example.net`, `grafana.tail4f2a1c.ts.net` | Usually; each network has its own DNS suffix |
 | Device name | `grafana`, `pi-hole` | Not when two networks have a device with that name |
 | Flavor name | `pi-hole.home-lab.flavor.internal` | Always points at one device, or is reported as ambiguous |
+| Published name | `git.intra.example.internal`, from the network's DNS settings | Not when two networks publish the same name |
 
 ### Flavor names
 
@@ -26,6 +27,18 @@ Flavor gives every device a name of the form `<device>.<network>.flavor.internal
 - Every device also has a **stable name** that survives renames: `id-<node>` for numeric Headscale node IDs (or a short hash for other node IDs), followed by the network ID, for example `id-3.01j9x4t6k8m2q7r3v5w0ybzcde.flavor.internal`. The device details panel and the Connection Inspector show both names.
 
 Flavor names work in the Connection Inspector, `flavorctl explain` and `flavorctl forward`, through the SOCKS5 proxy, and, with the experimental helper, in any program through [system-wide names](System-Wide-Names). `flavor.internal` uses the `.internal` top-level domain, which is reserved for private use.
+
+### Names from a network's DNS settings
+
+A control server can hand out DNS settings next to the device list. Flavor uses three kinds:
+
+- **Published names** (since 0.1.0-beta.8), such as Headscale `dns.extra_records`. Only A and AAAA records are used. A published name belongs to the network that publishes it, even when its address also exists on another network. If the address belongs to a device, the Connection Inspector shows that device.
+- **Split DNS** (after 0.1.0-beta.8). When a network sends a domain to its own nameservers, Flavor asks those nameservers about names under that domain, through the network when the nameserver is on it and directly otherwise. Answers are kept for 30 seconds. Nameservers given as DNS-over-HTTPS URLs are skipped.
+- **Search domains** (after 0.1.0-beta.8). A name that the network does not publish itself is also tried with each of its search domains appended, so `git.intra` finds `git.intra.example.internal`. A name found this way counts as much as a device name, so it is ambiguous next to a device of that name on another network.
+
+These names work in `flavorctl explain` and `flavorctl forward`, through the SOCKS5 proxy, in the Connection Inspector and with [system-wide names](System-Wide-Names). A device's own MagicDNS name wins over a published name on the same network. A name that two networks publish is ambiguous like any other, and `--network` or a [preference](#destination-preferences) picks one. Flavor does not use the network's global nameservers, so names outside these domains still go to your normal DNS.
+
+`flavorctl dns` lists what each connected network publishes (after 0.1.0-beta.8), and the desktop app shows it on the network page.
 
 ## How Flavor decides
 
